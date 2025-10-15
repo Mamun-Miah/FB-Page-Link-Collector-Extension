@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "FB Page Link Collector",
+  "description": "Collects Facebook page links from a web.facebook.com page and lets you copy/download them.",
+  "version": "1.0",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://web.facebook.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Collect FB Page Links"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://web.facebook.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
